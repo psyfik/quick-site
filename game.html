@@ -3,3 +3,18 @@
     <p>Score: <span id="score">0</span></p>
     <button id="clickBtn" style="padding: 15px 30px; font-size: 20px; cursor: pointer;">Click Me!</button>
 </section>
+
+<script>
+    let score = 0;
+    const scoreDisplay = document.getElementById('score');
+    const button = document.getElementById('clickBtn');
+
+    button.addEventListener('click', () => {
+        score++;
+        scoreDisplay.textContent = score;
+        
+        // Make the button jump slightly when clicked
+        button.style.transform = "scale(0.95)";
+        setTimeout(() => button.style.transform = "scale(1)", 100);
+    });
+</script>
