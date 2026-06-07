@@ -1,8 +1,37 @@
-<section id="game">
-    <h2>Clicker Game</h2>
-    <p>Score: <span id="score">0</span></p>
-    <button id="clickBtn" style="padding: 15px 30px; font-size: 20px; cursor: pointer;">Click Me!</button>
+<section id="arcade">
+    <h2>My Game Arcade</h2>
+    <div class="game-grid">
+        <!-- Game 1 -->
+        <div class="game-card">
+            <h3>Clicker</h3>
+            <p>How fast can you click?</p>
+            <button onclick="startClicker()">Play</button>
+        </div>
+
+        <!-- Game 2 -->
+        <div class="game-card">
+            <h3>Guess the Number</h3>
+            <p>Pick 1 to 100.</p>
+            <button onclick="startGuess()">Play</button>
+        </div>
+
+        <!-- Game 3: Reaction Test -->
+        <div class="game-card">
+            <h3>Reaction Time</h3>
+            <p>Click when it turns green!</p>
+            <button onclick="startReaction()">Play</button>
+        </div>
+
+        <!-- You can copy-paste the "game-card" div 50 times to add more! -->
+    </div>
 </section>
+
+<!-- This is where the game will actually pop up -->
+<div id="game-window" style="display:none; background: white; border: 2px solid #333; padding: 20px; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000;">
+    <div id="game-content"></div>
+    <br>
+    <button onclick="closeGame()">Close Game</button>
+</div>
 
 <script>
     let score = 0;
